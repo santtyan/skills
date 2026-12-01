@@ -148,6 +148,64 @@ anteriores (forma, não conteúdo) e não deve ser misturado com eles:
   forma natural no idioma do slide (mantendo o vocabulário técnico internacional da seção acima
   só onde ele de fato deve ficar no idioma original).
 
+### Retirar traços de IA (checklist concreto, não só "soa bem")
+
+Validado em sessão real de revisão linha a linha (2026-12, deck CERISE) — o usuário rejeitou
+repetidamente frases "corretas" que ainda soavam geradas. Os padrões abaixo são os que mais
+vezes precisaram de correção; checar cada frase candidata contra esta lista antes de considerá-la
+pronta:
+
+1. **Antítese "não X, mas Y" / "não X — Y"**: `"o YOLO devolve uma caixa delimitadora, não um
+   nome"` → reescrever afirmando o que a coisa é, sem o contraste retórico: `"o YOLO detecta
+   posições, sem saber os nomes"`. Nem toda contraposição é esse padrão — uma causal comum
+   ("funciona para N=3, mas perto de dois robôs a associação pode trocar") é português normal;
+   o alvo é a construção retórica usada só para soar mais "inteligente", não todo "mas".
+2. **Travessão como conector padrão**: se o rascunho tem mais de ~1 travessão a cada 10 linhas,
+   ou qualquer frase com dois ou mais, é densidade de "tom de IA" — trocar por vírgula, ponto, ou
+   quebrar em duas frases. Ex.: `"...confunde qual é qual — e a troca não gera erro algum"` →
+   `"...confunde qual é qual e a troca não gera erro algum"`.
+3. **Substantivação mecânica como sujeito da frase**: `"trocar as identidades corrompe o estado"`
+   lê como processo abstrato agindo sozinho. Reescrever com o sistema/sujeito real fazendo a
+   ação: `"o sistema pode confundir qual é qual"`.
+4. **Jargão de código/paper sem glosa, assumindo que o leitor já sabe**: nomes internos
+   (`"alocador guloso"`, `"fila própria"`, `"caminho crítico"`, `"nó"`, `"formato de tarefa"`)
+   precisam ser substituídos pelo que fazem na prática na primeira menção de um frame, não pelo
+   nome que têm no código. Ex.: `"fica fora do caminho crítico, roda numa fila própria"` →
+   `"roda numa tarefa separada, em segundo plano, com um limite de quantas instruções podem
+   esperar na vez"`. Só manter o termo técnico se ele já é padrão-ouro estabelecido na área (ver
+   seção de vocabulário técnico internacional) — a diferença é "termo que a área usa" vs. "nome
+   interno de uma variável/módulo do projeto".
+5. **Advérbios de ênfase vazios**: cortar palavras como "efetivamente", "basicamente",
+   "essencialmente", "diretamente" quando não mudam o sentido da frase.
+6. **Frase que empilha duas relações causais numa só oração** (ver também a seção de diagrama
+   acima): se uma frase tenta justificar E narrar consequência ao mesmo tempo, ela tende a sair
+   como "X faz Y, o que causa Z, portanto W" — quebrar em frases separadas, uma relação por vez.
+7. **Abrir pela conclusão, não pelo detalhe técnico, quando o resultado é o que importa**: um
+   leitor que não leu a fonte original entende melhor `"só vence quando recebe [condição]"` do
+   que começar pela condição técnica e só depois chegar ao resultado — mas isso é opcional e
+   depende do que o frame quer enfatizar, ao contrário dos itens 1-6, que são defeitos a corrigir
+   sempre.
+
+Depois de aplicar os itens acima, reler a frase perguntando: "alguém que nunca viu o projeto
+entenderia isso sem precisar de uma nota de rodapé mental?" Se a resposta depende de saber o que
+é "o guloso" ou "a fila" por fora do slide, ainda falta glosar.
+
+### O padrão de iteração "uma frase de cada vez" (replicar proativamente)
+
+Em sessões de revisão real, o usuário aponta uma frase por vez e refina em rodadas sucessivas —
+não um pedido genérico de "revise tudo". Ao aplicar esta skill (ou quando o usuário pedir
+revisão de um slide já existente), seguir essa cadência em vez de reescrever o deck inteiro de
+uma vez:
+
+1. Usuário (ou a autocrítica adversarial) aponta uma frase problemática.
+2. Propor uma reformulação, explicando *qual* defeito concreto da lista acima ela corrige —
+   não só entregar o texto novo sem dizer o que mudou e por quê.
+3. Se rejeitada, perguntar ou inferir qual constraint específica falta (ex.: "sem travessão",
+   "sem advérbio", "sem jargão X") e aplicar só essa constraint, sem reabrir o resto da frase que
+   já estava aprovado.
+4. Não aplicar a mudança ao arquivo fonte até a frase ser aprovada explicitamente — propor em
+   texto primeiro, editar depois.
+
 ## Fontes de dado (nunca inventar número, sempre coletar das fontes reais)
 
 Antes de escrever qualquer frame, coletar do estado real do repositório, na ordem — adaptar os
