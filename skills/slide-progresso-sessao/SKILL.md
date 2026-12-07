@@ -1,6 +1,6 @@
 ---
 name: slide-progresso-sessao
-description: Gera um slide Beamer panorâmico de tudo que foi produzido num período (não uma única decisão técnica) — conquistas mensuráveis, decisões com o porquê, métricas com contexto, riscos/pendências com indicador de status, próximos passos, com um passo obrigatório de autocrítica adversarial e revisão gramatical antes de considerar o slide pronto. Use quando o usuário pedir "um slide de tudo que fizemos", "resumo de progresso para apresentar", "status report", ou "panorama da sessão/semana" — genérica, não específica de nenhum projeto/domínio.
+description: Gera slides em LaTeX puro (.tex para Overleaf, sem Beamer, 16:9, uma página por slide) de um panorama de tudo que foi produzido num período ou de uma apresentação de estudo (artigos, surveys), com conquistas mensuráveis, decisões com o porquê, métricas com contexto, riscos e pendências, próximos passos. Trabalha em ordem fixa, com o texto aprovado antes de qualquer slide gerado, unidade e elegância entre os slides, autocrítica adversarial e revisão gramatical antes de considerar o slide pronto. Use quando o usuário pedir "um slide de tudo que fizemos", "resumo de progresso para apresentar", "status report", "panorama da sessão/semana", "slides para apresentar esses artigos" ou "texto dos slides" - genérica, não específica de nenhum projeto/domínio.
 ---
 
 # Slide panorâmico de progresso (status report)
@@ -13,6 +13,32 @@ várias frentes de trabalho** num período — várias decisões, vários númer
 uma. Se o projeto já tiver uma skill dedicada a slide de decisão técnica isolada, reusar o
 formato de 3 batidas **dentro** de cada frame de frente de trabalho, quando aplicável, em vez de
 recriar essa estrutura do zero.
+
+A mesma estrutura serve para uma **apresentação de estudo** (artigos, surveys, documentação): o
+"período" vira o conjunto de leituras, as "conquistas" viram o que cada fonte mostra, e os
+"riscos/pendências" viram as limitações das fontes e o que ainda não sabemos.
+
+## Ordem de trabalho: texto primeiro, slide depois (economiza tokens)
+
+Gerar o arquivo do slide, compilar, renderizar e reler custa muito mais que revisar texto no
+chat, e qualquer mudança de texto depois obriga a refazer tudo. Por isso o slide é a **última**
+etapa, e só quando o usuário pedir.
+
+1. **Fio e lista de slides:** a pergunta-guia do conjunto, um slide por pergunta, com o gancho de
+   cada um para o seguinte.
+2. **Texto de cada slide no chat**, em Markdown: rótulo, título, corpo, rodapé e uma fala de cerca
+   de 1 minuto. Sem gerar arquivo.
+3. **Refinamento frase a frase** (ver o padrão de iteração mais abaixo), salvando o texto aprovado
+   em arquivo de memória ou de notas depois de cada slide aprovado.
+4. **Conferência dos números e das citações nas fontes originais** (PDF, CSV, documentação) antes
+   da aprovação. Texto errado aprovado vira slide errado.
+5. **Autocrítica adversarial** e depois **revisão gramatical**, nessa ordem, sobre o texto de todos
+   os slides juntos. Aplicar as correções em lote (um script com substituições e contagem de
+   ocorrências), não em dezenas de edições soltas.
+6. **Só então gerar o `.tex`**, compilar e olhar o PDF uma vez.
+
+Aprovação de um passo ("aprovado", "não quero reler") não autoriza o passo seguinte. Gerar o slide
+só quando o usuário disser que é para gerar. Na dúvida, perguntar.
 
 ## Padrão-ouro pesquisado: estrutura de status report de engenharia
 
@@ -99,6 +125,73 @@ frame de decisão/resultado:
 precisa de mais uma rodada de ajuste (buscar a fonte que falta, reescrever a frase vaga, admitir
 a limitação em vez de escondê-la) antes de considerar fechado. Não pular esta etapa achando que o
 conteúdo "parece bom" — o objetivo é achar o furo antes que a audiência ache.
+
+## Erros de lógica que a autocrítica deve procurar (lições de uma sessão de apresentação de artigos, 2026-12)
+
+Cada item abaixo passou por uma primeira versão do texto e só apareceu na autocrítica ou numa
+conferência com a fonte. Procurar de propósito:
+
+- **Título conclusivo que a figura não sustenta.** "O RL dá o maior salto" quando a figura mostrava
+  que a memória longa dava o maior. Conferir cada título contra o número que ele resume.
+- **Superlativo com exceção.** "O melhor de todos" quando em um benchmark outro método vence.
+  Qualificar ("a melhor das quatro versões testadas") e dizer o modelo ou ambiente de cada média.
+- **Mecanismo ilustrado passo a passo que sugere outra coisa.** Uma tabela que liga cada passo a
+  uma parte da recompensa sugere nota por passo, quando a nota é terminal. Dizer como é calculado.
+- **Método descrito ao contrário.** "Os autores tiram uma peça de cada vez" quando a figura
+  acrescenta peças.
+- **Limitação já superada por trabalho posterior.** "Faltava um teste aberto" quando um de 2025
+  já existe. Datar a limitação e citar o que veio depois.
+- **Julgamento nosso apresentado como dado da fonte.** "O treino é caro" quando o artigo só
+  informa o hardware usado. Separar fato da fonte de interpretação.
+- **Afirmar o que um produto faz por dentro além do que a documentação diz.** Escrever "a
+  documentação não detalha" em vez de supor.
+- **Comando manual e comportamento automático misturados** na mesma frase.
+- **Exemplo atribuído à fonte que não está na fonte.** Conferir com o texto original (o exemplo
+  "ficção à noite" não existia; o artigo dizia filmes às 21h e nunca terror à noite).
+- **Antecedente ambíguo em "que"**: "sem treino por RL, que é mais barato" parece dizer que o RL é
+  mais barato.
+
+Fechar a autocrítica com a lista de **perguntas que não sabemos responder** e transformá-la em
+lista de preparo (o que ler antes de apresentar).
+
+## Unidade e elegância (entre os slides e dentro de cada slide)
+
+**Entre os slides**
+
+- **Um fio só.** Uma pergunta-guia atravessa o conjunto, e cada slide responde uma pergunta e
+  termina com um gancho para o próximo. Variar a fórmula dos ganchos: "Resta ver..." repetido
+  quatro vezes soa mecânico.
+- **Um vocabulário só.** O mesmo termo para o mesmo conceito em todos os slides. Antes de fechar,
+  listar os termos-chave e conferir que cada um tem um nome só ("diálogo persistente" e "diálogo
+  longo" eram dois nomes para a mesma coisa; "gerenciar" era uma operação do ciclo e também um
+  verbo genérico no título).
+- **Exemplo preso ao slide**, um por slide, reaproveitado só onde o slide seguinte precisa dele.
+  Marcar "exemplo ilustrativo" quando o exemplo é nosso e não da fonte.
+- **Ponte entre fontes marcada como leitura nossa.** Não alinhar duas fontes em colunas paralelas
+  se isso sugerir que uma implementa a outra sem prova (um artigo e a documentação de um produto,
+  por exemplo). Cada fonte aparece no papel que de fato tem: lente, resposta, limitação.
+
+**Dentro de cada slide**
+
+- **Uma ideia por slide.** O título é a conclusão (sem dois-pontos como conector e sem antítese), e
+  o corpo só a prova.
+- **Teste do slide inútil.** Perguntar "o que a plateia sabe depois deste slide que não sabia
+  antes?". Um slide que só repete o que os anteriores disseram deve ser cortado ou ganhar outro
+  papel (limitações, o que ainda não sabemos, o que levamos).
+- **Paralelismo.** Itens de lista, células de uma coluna e legendas de painéis com a mesma
+  estrutura gramatical (todos substantivos ou todos verbos).
+- **Siglas explicadas na primeira menção** (LTM, RL, ablação) e uma ideia por célula de tabela.
+
+**Elegância**
+
+- **Defesa fora do corpo.** Slide que gasta espaço se defendendo, com ressalva em cada célula,
+  parece hesitante. Passar a ressalva para um rodapé de uma linha ou para a fala, ou mudar o
+  desenho para não precisar dela (três cartões, um por fonte, no lugar de uma comparação linha a
+  linha).
+- **Tom de hipótese.** "Ideias para testar no nosso harness", não "como fazer". Sem afirmar o que a
+  fonte não diz e sem soberba sobre um sistema que ainda não existe.
+- **Duas tentativas falhas, trocar o papel do slide.** Se o mesmo desenho foi reescrito duas vezes
+  e ainda desagrada, o problema é o papel do slide, não as frases.
 
 ## Explicar um mecanismo técnico sob um diagrama (texto de apoio em duas camadas)
 
@@ -205,6 +298,11 @@ uma vez:
    já estava aprovado.
 4. Não aplicar a mudança ao arquivo fonte até a frase ser aprovada explicitamente — propor em
    texto primeiro, editar depois.
+5. Quando houver mais de uma redação possível, mostrar duas ou três opções numeradas, dizer qual é
+   a recomendada e por quê, e deixar o usuário escolher.
+6. Quando o usuário disser que não gostou sem dizer por quê, diagnosticar a causa antes de
+   reescrever frases: o slide repete o que já foi dito? Gasta espaço se defendendo? Mistura
+   fontes? Tem mais de uma ideia?
 
 ## Fontes de dado (nunca inventar número, sempre coletar das fontes reais)
 
@@ -229,27 +327,49 @@ de memória da conversa":
 
 ## Formato de saída
 
-Beamer (.tex, para Overleaf) é o formato de referência desta skill. Se o projeto já tiver um
-tema/identidade visual Beamer definido em outro lugar (arquivo `.sty`, paleta de cores já usada
-em slides anteriores), reusar/referenciar em vez de recriar — perguntar ao usuário se não
-estiver óbvio. Arquivo de saída: perguntar ao usuário o nome/caminho, e não sobrescrever slides
-de outra natureza (ex. um slide de decisão técnica isolada já existente) sem confirmar.
+LaTeX puro (`.tex`, para Overleaf), **sem Beamer**: documento `article` com página 16:9
+(13,333 × 7,5 pol., margem zero), uma página por slide, compilado com LuaLaTeX ou XeLaTeX (no
+Overleaf, Menu > Compiler). O Beamer impõe estrutura de frames, temas e margens próprios; em
+LaTeX puro, com TikZ e tcolorbox, o layout de figuras, cartões e tabelas é controlado slide a
+slide, e o PDF resultante projeta em tela cheia.
+
+Usar `references/modelo_slide_latex.tex` como ponto de partida (ambiente `slide`, cartões `cartao`
+e `cartaoazul`, tamanhos fixos: corpo 14 pt, título 28 pt, rótulo e fonte 12 pt). O modelo foi
+compilado e conferido. Trocar a paleta pela identidade visual do projeto, se houver (arquivo
+`.sty`, cores de slides anteriores), perguntando ao usuário se não estiver óbvio. Não reinventar o
+estilo a cada vez.
+
+O que o LaTeX puro perde em relação ao Beamer, avisar o usuário no começo: sem notas do orador no
+PDF (guardar as falas em arquivo à parte, uma por slide), sem overlays (revelar passo a passo vira
+vários slides) e sem barra de navegação.
+
+Controle de qualidade barato: o log de compilação mostra `Overfull \hbox` e `Overfull \vbox`
+quando algo estoura a caixa. Tratar cada aviso antes de olhar o PDF, e depois renderizar o PDF em
+PNG de baixa resolução e olhar uma vez.
+
+Arquivo de saída: perguntar ao usuário o nome e o caminho, e não sobrescrever slides de outra
+natureza (ex. um slide de decisão técnica isolada já existente) sem confirmar. Se o usuário já
+tem um deck em outro formato (um `.pptx` montado pelo grupo, por exemplo), não alterar esse
+arquivo: gerar em arquivo separado.
 
 ## Como usar esta skill
 
-1. Perguntar (se não estiver claro) o período coberto e a audiência (técnica vs. executiva).
-2. Coletar dados das fontes reais acima — nunca escrever frame a partir de memória da conversa.
-3. Montar um frame por frente de trabalho relevante (cada um podendo usar a estrutura de 3
-   batidas quando aplicável, com fundamentação do "como"/"por quê" e, quando aplicável,
-   introdução/motivação), um frame de riscos/pendências com indicador, e um frame final de
-   próximos passos.
-4. Escrever o frame de resumo inicial por último, depois que o resto já existe.
-5. Rodar o passo de autocrítica adversarial — corrigir o que ela apontar.
-6. Rodar a revisão gramatical/de fluência como passada final e separada.
-7. Não incluir mais de 5-7 frames de conteúdo (fora título e resumo) — se há mais frentes de
-   trabalho que isso, agrupar por tema ou perguntar ao usuário o que priorizar, não tentar caber
-   tudo.
-8. Conferir que todo número do slide bate com uma fonte real citada.
+1. Perguntar (se não estiver claro) o período coberto ou o conjunto de fontes, a audiência e o
+   tempo disponível.
+2. Coletar dados das fontes reais acima — nunca escrever a partir de memória da conversa.
+3. Definir o fio narrativo e a lista de slides, com uma pergunta por slide.
+4. Escrever o texto de cada slide no chat (cada um podendo usar a estrutura de 3 batidas quando
+   aplicável, com fundamentação do "como" e do "porquê" e, quando aplicável, introdução e
+   motivação), refinar frase a frase e salvar o texto aprovado.
+5. Escrever o slide de resumo inicial por último, depois que o resto já existe.
+6. Conferir os números e as citações nas fontes originais.
+7. Rodar o passo de autocrítica adversarial e corrigir o que ela apontar.
+8. Rodar a revisão gramatical e de fluência como passada final e separada.
+9. Só quando o usuário pedir: gerar o `.tex`, compilar, tratar os avisos de Overfull e olhar o
+   PDF uma vez.
+10. Não incluir mais de 5-7 slides de conteúdo (fora título e resumo). Se há mais frentes que
+    isso, agrupar por tema ou perguntar ao usuário o que priorizar.
+11. Conferir que todo número do slide bate com uma fonte real citada.
 
 ## Não fazer
 
@@ -264,3 +384,8 @@ de outra natureza (ex. um slide de decisão técnica isolada já existente) sem 
   exatamente esse tipo de suposição que ela existe para capturar.
 - Não misturar a revisão gramatical com a revisão de conteúdo — são passes de natureza diferente,
   fazer os dois ao mesmo tempo faz perder itens de ambas as listas.
+- Não gerar o `.tex` nem compilar antes de o texto estar aprovado e de o usuário pedir. Aprovar um
+  passo não autoriza o seguinte.
+- Não manter um slide que só repete o que os anteriores já disseram.
+- Não encher o corpo do slide de ressalvas. Mudar o desenho ou mover a ressalva para o rodapé.
+- Não alinhar duas fontes lado a lado se isso sugerir que uma implementa a outra sem prova.

@@ -1,0 +1,75 @@
+% Modelo de slides em LaTeX puro (sem Beamer): 16:9, uma página por slide.
+% Compilar com LuaLaTeX ou XeLaTeX (Overleaf: Menu > Compiler). Trocar as cores
+% pelo tema do projeto, se houver. Notas do orador ficam num arquivo à parte.
+\documentclass[10pt]{article}
+\usepackage[paperwidth=13.333in,paperheight=7.5in,margin=0in]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{graphicx,booktabs,array}
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+
+% Paleta (placeholder neutro: fundo claro, tinta escura, um azul de destaque)
+\definecolor{fundo}{HTML}{FFFFFF}
+\definecolor{tinta}{HTML}{161B2E}
+\definecolor{corpo}{HTML}{4A5163}
+\definecolor{cinza}{HTML}{5E6373}
+\definecolor{azul}{HTML}{2B59C3}
+\definecolor{borda}{HTML}{DCD8CE}
+\definecolor{cartaofundo}{HTML}{FCFBF8}
+
+% Tamanhos (regra: corpo 14 pt, título 28 pt, rótulo e fonte 12 pt ou menos)
+\newcommand{\tcorpo}{\fontsize{14}{18}\selectfont}
+\newcommand{\trotulo}{\ttfamily\fontsize{12}{14}\selectfont}
+
+% slide{ROTULO}{Título como afirmação}{fonte ou subtítulo}
+\newenvironment{slide}[3]{%
+  \newpage\pagecolor{fundo}\color{corpo}\tcorpo
+  \hspace*{0.89in}\begin{minipage}[t][6.6in][t]{11.55in}
+  \vspace*{0.75in}
+  {\trotulo\color{azul}\MakeUppercase{#1}\par}\vspace{4pt}
+  {\bfseries\fontsize{28}{32}\selectfont\color{tinta}#2\par}\vspace{2pt}
+  {\trotulo\color{cinza}#3\par}\vspace{14pt}
+}{\end{minipage}}
+
+% cartao{RÓTULO}: cartão comum; cartaoazul{RÓTULO}: cartão de destaque (borda azul)
+\newtcolorbox{cartao}[1]{enhanced,arc=6pt,colback=cartaofundo,colframe=borda,
+  boxrule=1pt,left=10pt,right=10pt,top=8pt,bottom=8pt,
+  before upper={{\trotulo\color{azul}\MakeUppercase{#1}\par}\vspace{3pt}\color{corpo}\tcorpo}}
+\newtcolorbox{cartaoazul}[1]{enhanced,arc=6pt,colback=cartaofundo,colframe=azul,
+  boxrule=1.5pt,left=10pt,right=10pt,top=8pt,bottom=8pt,
+  before upper={{\trotulo\color{azul}\MakeUppercase{#1}\par}\vspace{3pt}\color{corpo}\tcorpo}}
+
+\begin{document}
+
+% Exemplo 1: figura + dois cartões
+\begin{slide}{Fundamentação}{A memória do agente é um ciclo de escrever, gerenciar e ler}{Autor et al. \textperiodcentered{} arXiv 0000.00000 (ano)}
+  % \includegraphics[width=\linewidth,height=2.6in,keepaspectratio]{figura.pdf}
+  \fbox{\parbox[c][2.4in][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\centering Figura aqui}}\par\vspace{12pt}
+  \begin{minipage}[t]{0.485\linewidth}
+    \begin{cartao}{Dentro da tentativa}
+      O que o agente já fez nesta tarefa, em geral no contexto.
+    \end{cartao}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.485\linewidth}
+    \begin{cartaoazul}{Entre tentativas}
+      O que o agente leva da tarefa anterior para a seguinte.
+    \end{cartaoazul}
+  \end{minipage}
+\end{slide}
+
+% Exemplo 2: tabela com três colunas
+\begin{slide}{Discussão}{Limitações, o produto e o que levamos}{}
+  \renewcommand{\arraystretch}{1.5}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.7in}>{\raggedright\arraybackslash}p{3.7in}>{\raggedright\arraybackslash}p{3.7in}@{}}
+    \toprule
+    \textbf{\color{azul}Limitações gerais} & \textbf{\color{azul}Como o produto faz} & \textbf{\color{azul}Ideias para o nosso harness} \\
+    \midrule
+    Primeira célula, uma ideia só. & Segunda célula. & Terceira célula. \\
+    \bottomrule
+  \end{tabular}
+\end{slide}
+
+\end{document}
