@@ -304,6 +304,18 @@ uma vez:
    reescrever frases: o slide repete o que já foi dito? Gasta espaço se defendendo? Mistura
    fontes? Tem mais de uma ideia?
 
+## Exceção: deck do grupo em .pptx (arquivo de colegas)
+
+Quando a parte do usuário entra num deck .pptx que é dos colegas, o LaTeX deixa de ser o formato:
+
+- **Nunca alterar o arquivo dos colegas.** Gerar um arquivo novo (Área de Trabalho) e conferir, por hash de `slide.part.blob`, que os demais slides ficaram idênticos.
+- **Imitar a estética:** clonar o XML das formas do deck (rótulo, título, cartão, tabela) com python-pptx e lxml, em vez de desenhar formas novas; copiar fontes, cores e medidas.
+- **Títulos de uma linha** (cerca de 46 caracteres a 30 pt): encurtar e avisar o usuário.
+- **Figuras de artigos:** recortar do PDF com PyMuPDF (`get_pixmap(dpi=300, clip=...)`) e colocar como imagem dentro de um cartão do deck; guardar as coordenadas do recorte.
+- **Notas do orador** no formato que o deck já usa ("Cerca de 1 min. Pontos a cobrir: ...").
+- **Windows:** `soffice.exe --headless --convert-to pdf` direto (o `soffice.py` da skill pptx falha) e `pdftoppm` do MiKTeX; `pptxgenjs` pode exigir `npm install`. Rodar `validate.py --original` no fim.
+- Avisar o impacto no tempo total do deck (a capa dos colegas pode dizer "20 slides").
+
 ## Fontes de dado (nunca inventar número, sempre coletar das fontes reais)
 
 Antes de escrever qualquer frame, coletar do estado real do repositório, na ordem — adaptar os
