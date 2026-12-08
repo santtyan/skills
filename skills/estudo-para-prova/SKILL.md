@@ -1,6 +1,6 @@
 ---
 name: estudo-para-prova
-description: Conduz o estudo para uma prova a partir do material da pasta (slides em PDF, listas, provas antigas) com foco em maximizar a nota no pouco tempo disponível. Lê todo o material, monta um plano progressivo de exercícios com um exercício por tópico e prioridade, aplica um exercício por vez, corrige a resposta do aluno e explica de forma direta o mínimo que garante a nota máxima. Carregue esta skill sempre que o usuário disser que vai estudar para uma prova, pedir um plano de estudos, pedir exercícios sobre o material de uma disciplina, perguntar "como faço esse exercício do slide", "qual a forma mais direta de resolver isso" ou "o que cai na prova".
+description: Conduz o estudo para uma prova a partir do material da pasta (slides em PDF, listas, provas antigas) com foco em maximizar a nota no pouco tempo disponível. Lê todo o material, monta um plano progressivo de exercícios com um exercício por tópico e prioridade, aplica um exercício por vez, corrige a resposta do aluno, transforma cada erro em exercícios de reforço até o acerto e explica de forma direta o mínimo que garante a nota máxima. Carregue esta skill sempre que o usuário disser que vai estudar para uma prova, pedir um plano de estudos, pedir exercícios sobre o material de uma disciplina, perguntar "como faço esse exercício do slide", "qual a forma mais direta de resolver isso" ou "o que cai na prova".
 ---
 
 # Estudo para prova
@@ -34,8 +34,19 @@ Entregue uma tabela curta, em ordem progressiva (do conceito base ao que depende
 - Mande **um** exercício, espere a resposta do aluno, corrija, e só então mande o próximo.
 - Não mostre o gabarito junto com o enunciado.
 - Calcule a resposta antes de enviar o enunciado, e confira as contas (substituindo raízes, refazendo a tabela, usando Python quando houver risco de erro). Exercício com gabarito errado custa a confiança do aluno.
-- Dificuldade de prova: nem trivial nem de olimpíada. Prefira o formato dos exemplos dos slides com números novos. Se o aluno acertar com folga ou pedir, aumente a dificuldade; se errar, mande outro parecido antes de avançar.
+- Dificuldade de prova: nem trivial nem de olimpíada. Prefira o formato dos exemplos dos slides com números novos. Se o aluno acertar com folga ou pedir, aumente a dificuldade.
 - Na correção: diga se está certo, aponte exatamente o passo errado, mostre o passo correto e a regra que evita o erro.
+
+## Passo 4: reforço do que o aluno errou
+
+Erro não é só corrigido: vira mais prática, até o aluno acertar sozinho.
+
+1. Ao corrigir um erro, identifique a **causa** em uma frase (ex.: "achou que parte imaginária torna o sistema marginal"). Não basta dizer que a resposta está errada.
+2. Logo depois da correção (e de terminar o item que estava em andamento, se houver), mande um **exercício de reforço** que ataque exatamente essa causa, com números novos e de preferência com uma "pegadinha" do mesmo tipo. Ex.: se o erro foi confundir −1 ± 2j com marginal, o reforço mistura polos como −3 ± 4j, ±4j e 2 ± j para o aluno separar.
+3. Só avance no plano depois que o aluno acertar o reforço. Se errar de novo, mande um terceiro, ainda mais direto, e reexplique com outra abordagem.
+4. Mantenha uma lista curta de **pontos fracos** (tópico + causa do erro) e mostre-a quando o aluno pedir status.
+5. Retome os pontos fracos mais adiante, sem avisar, embutidos em exercícios de outros tópicos (ex.: um polo complexo com parte real negativa dentro de um exercício de Routh). Acertar depois de um intervalo é o que mostra que o aluno aprendeu.
+6. Antes da prova, ou quando o aluno disser que está acabando o tempo, faça uma **rodada final só com os pontos fracos**, um exercício curto por item.
 
 ## Como responder às dúvidas
 
