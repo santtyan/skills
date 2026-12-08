@@ -27,7 +27,7 @@ O aluno tem pouco tempo e quer nota, não erudição. Cada resposta deve ajudar 
 
 ## Passo 2: montar o plano
 
-Ordene por **ROI**: pontos esperados (peso na prova × chance de cair × quanto o aluno ainda não sabe) divididos pelo tempo de estudo. Quick wins (tópico que reaproveita base já fechada) e o que tem maior peso na prova antiga vêm primeiro; respeite a dependência conceitual só quando um tópico realmente exige outro. Aplique Pareto explicitamente: diga quais blocos, em quanto tempo, cobrem a maior parte da nota, e onde o aluno pode parar se o tempo acabar.
+Ordene por **ROI**: pontos esperados (peso na prova × chance de cair × quanto o aluno ainda não sabe) divididos pelo tempo de estudo. Quick wins (tópico que reaproveita base já fechada) e o que tem maior peso na prova antiga vêm primeiro, **com uma restrição didática**: um tópico só entra depois dos pré-requisitos dele (ex.: faixa de K depois do Routh com linha nula). Monte o grafo de dependências e, entre os tópicos já liberados, escolha o de maior ROI. Mostre a dependência de cada bloco na tabela quando ela explicar a ordem. Aplique Pareto explicitamente: diga quais blocos, em quanto tempo, cobrem a maior parte da nota, e onde o aluno pode parar se o tempo acabar.
 
 Entregue uma tabela curta, com um exercício por tópico, de onde vem a prioridade (peso na prova antiga, lista, ênfase do professor), tempo estimado e status:
 
