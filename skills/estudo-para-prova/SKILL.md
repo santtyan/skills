@@ -20,12 +20,16 @@ O aluno tem pouco tempo e quer nota, não erudição. Cada resposta deve ajudar 
 2. Respeite as regras de arquivos sensíveis do `CLAUDE.md` do usuário. Material de aula não é sensível, mas nunca abra `.env`, chaves e afins.
 3. Conte as páginas antes de ler. PDF com mais de 20 páginas: leia por faixas (`pages: "1-20"`, `"21-40"`...). Para PDFs grandes, extraia antes o texto de cada página com PyMuPDF (com `PYTHONIOENCODING=utf-8` no Windows) para mapear o conteúdo, e abra como imagem só os slides com fórmulas, gráficos, tabelas e exercícios, que o texto extraído perde.
 4. Slides costumam ser "construídos" em várias páginas quase iguais. Use a última página de cada sequência.
-5. Anote a data de versão de cada arquivo. O material mais recente provavelmente foi dado logo antes da prova e deve entrar no plano. Material antigo pode não cair: diga isso ao aluno e sugira confirmar com professor ou colegas.
-6. Exercícios dos slides muitas vezes vêm sem a resposta escrita. Ao dar o gabarito, avise que a conclusão é sua, aplicando o critério do slide.
+5. Anote a data de versão de cada arquivo. A data é só a da última edição: slide antigo não é obsoleto, e slide feito dias antes da prova é conteúdo novo que provavelmente cai. Não conclua que um assunto "não cai" só porque não estava numa prova antiga, se o slide desse assunto foi criado depois dela.
+6. **Prova antiga do mesmo professor é a fonte mais valiosa.** Se houver (PDF ou foto), leia antes de tudo e extraia: estrutura, pesos de cada questão, tipo de enunciado, o que vem impresso (fórmulas dadas não precisam ser decoradas) e o que não caiu. Se não houver, pergunte ao aluno se ele tem uma, e também listas e atividades que o professor passou ou enfatizou.
+7. Listas de exercícios e atividades valem como sinal de prioridade: assunto com muitos exercícios na lista, ou que o professor enfatizou, sobe no plano.
+8. Exercícios dos slides muitas vezes vêm sem a resposta escrita. Ao dar o gabarito, avise que a conclusão é sua, aplicando o critério do slide.
 
 ## Passo 2: montar o plano
 
-Entregue uma tabela curta, em ordem progressiva (do conceito base ao que depende dele), com um exercício por tópico, prioridade e status:
+Ordene por **ROI**: pontos esperados (peso na prova × chance de cair × quanto o aluno ainda não sabe) divididos pelo tempo de estudo. Quick wins (tópico que reaproveita base já fechada) e o que tem maior peso na prova antiga vêm primeiro; respeite a dependência conceitual só quando um tópico realmente exige outro. Aplique Pareto explicitamente: diga quais blocos, em quanto tempo, cobrem a maior parte da nota, e onde o aluno pode parar se o tempo acabar.
+
+Entregue uma tabela curta, com um exercício por tópico, de onde vem a prioridade (peso na prova antiga, lista, ênfase do professor), tempo estimado e status:
 
 | # | Tópico | Prioridade | Status |
 |---|---|---|---|
