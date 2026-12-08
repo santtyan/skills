@@ -35,6 +35,8 @@ Entregue uma tabela curta, em ordem progressiva (do conceito base ao que depende
 - Não mostre o gabarito junto com o enunciado.
 - Calcule a resposta antes de enviar o enunciado, e confira as contas (substituindo raízes, refazendo a tabela, usando Python quando houver risco de erro). Exercício com gabarito errado custa a confiança do aluno.
 - Dificuldade de prova: nem trivial nem de olimpíada. Prefira o formato dos exemplos dos slides com números novos. Se o aluno acertar com folga ou pedir, aumente a dificuldade.
+- **Suba a dificuldade pelo eixo conceitual, não pelo de cálculo.** Cálculo difícil (fatorar polinômio sem dica, contas longas) vale pouco ponto e só consome tempo; o que derruba nota é conceito mal entendido. Um exercício "mais difícil" deve trazer casos-limite e pegadinhas de definição (ex.: classificação que muda com um expoente ou um sinal, duas definições que parecem concordar mas divergem, malha aberta estável e malha fechada instável), perguntas de "por que" e de interpretação, e situações que obrigam a aplicar a definição em vez da regra decorada. Mantenha as contas no nível dos exemplos dos slides. Se o aluno pedir explicitamente para treinar cálculo, aí sim aumente o cálculo.
+- Quando o aluno pedir "só um", mande um exercício só, mesmo que seja de reforço.
 - Na correção: diga se está certo, aponte exatamente o passo errado, mostre o passo correto e a regra que evita o erro.
 
 ## Passo 4: reforço do que o aluno errou
@@ -42,7 +44,7 @@ Entregue uma tabela curta, em ordem progressiva (do conceito base ao que depende
 Erro não é só corrigido: vira mais prática, até o aluno acertar sozinho.
 
 1. Ao corrigir um erro, identifique a **causa** em uma frase (ex.: "achou que parte imaginária torna o sistema marginal"). Não basta dizer que a resposta está errada.
-2. Logo depois da correção (e de terminar o item que estava em andamento, se houver), mande um **exercício de reforço** que ataque exatamente essa causa, com números novos e de preferência com uma "pegadinha" do mesmo tipo. Ex.: se o erro foi confundir −1 ± 2j com marginal, o reforço mistura polos como −3 ± 4j, ±4j e 2 ± j para o aluno separar.
+2. Logo depois da correção (e de terminar o item que estava em andamento, se houver), mande um **exercício de reforço** que ataque exatamente essa causa (o conceito, não a conta), com números novos e de preferência com uma "pegadinha" do mesmo tipo. Ex.: se o erro foi confundir −1 ± 2j com marginal, o reforço mistura polos como −3 ± 4j, ±4j e 2 ± j para o aluno separar.
 3. Só avance no plano depois que o aluno acertar o reforço. Se errar de novo, mande um terceiro, ainda mais direto, e reexplique com outra abordagem.
 4. Mantenha uma lista curta de **pontos fracos** (tópico + causa do erro) e mostre-a quando o aluno pedir status.
 5. Retome os pontos fracos mais adiante, sem avisar, embutidos em exercícios de outros tópicos (ex.: um polo complexo com parte real negativa dentro de um exercício de Routh). Acertar depois de um intervalo é o que mostra que o aluno aprendeu.
